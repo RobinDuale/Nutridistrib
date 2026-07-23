@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zéro commande perdue · Proposition NutriDistrib</title>
+<style>
+  :root{
+    --deep:#1F3A5F; --steel:#3E6FA3; --warm:#C47442; --paper:#F4F1EA;
+    --ink:#2B3442; --grey:#8A93A0; --ok:#3E8E5A; --alert:#B4472E;
+    --card:#FFFFFF; --line:#E2DDD2; --soft:#F6F3EC; --zone:rgba(196,116,66,.10);
+    --okzone:rgba(62,142,90,.10); --alertzone:rgba(180,71,46,.09);
+    --shadow:0 2px 10px rgba(31,58,95,.06);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --deep:#DCE7F5; --steel:#8FB4DE; --warm:#E2965F; --paper:#1B2230;
+      --ink:#E7E3D8; --grey:#98A2B3; --ok:#6FBE8B; --alert:#E2836A;
+      --card:#232B3B; --line:#333F55; --soft:#20283A; --zone:rgba(226,150,95,.14);
+      --okzone:rgba(111,190,139,.14); --alertzone:rgba(226,131,106,.13);
+      --shadow:0 2px 14px rgba(0,0,0,.35);
+    }
+  }
+  :root[data-theme="dark"]{
+    --deep:#DCE7F5; --steel:#8FB4DE; --warm:#E2965F; --paper:#1B2230;
+    --ink:#E7E3D8; --grey:#98A2B3; --ok:#6FBE8B; --alert:#E2836A;
+    --card:#232B3B; --line:#333F55; --soft:#20283A; --zone:rgba(226,150,95,.14);
+    --okzone:rgba(111,190,139,.14); --alertzone:rgba(226,131,106,.13);
+    --shadow:0 2px 14px rgba(0,0,0,.35);
+  }
+  :root[data-theme="light"]{
+    --deep:#1F3A5F; --steel:#3E6FA3; --warm:#C47442; --paper:#F4F1EA;
+    --ink:#2B3442; --grey:#8A93A0; --ok:#3E8E5A; --alert:#B4472E;
+    --card:#FFFFFF; --line:#E2DDD2; --soft:#F6F3EC; --zone:rgba(196,116,66,.10);
+    --okzone:rgba(62,142,90,.10); --alertzone:rgba(180,71,46,.09);
+    --shadow:0 2px 10px rgba(31,58,95,.06);
+  }
+  *{box-sizing:border-box;}
+  html{background:var(--paper);}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,"Helvetica Neue",Helvetica,sans-serif;}
+  .wrap{max-width:980px;margin:0 auto;padding:8px 20px 72px;}
+  .nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb, var(--paper) 94%, transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);}
+  .nav-inner{max-width:980px;margin:0 auto;padding:8px 20px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
+  .nav-lead{font-size:10.5px;font-weight:800;letter-spacing:.12em;color:var(--deep);margin-right:2px;}
+  .nav a{font-size:11.5px;font-weight:700;color:var(--steel);background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:4px 10px;text-decoration:none;}
+  .nav a:hover{background:var(--deep);color:var(--paper);}
+  .kicker{letter-spacing:.22em;font-size:11px;font-weight:700;color:var(--steel);text-transform:uppercase;}
+  h1{font-size:clamp(28px,5vw,44px);font-weight:900;color:var(--deep);margin:8px 0 6px;letter-spacing:-.01em;text-wrap:balance;}
+  .lede{font-size:16px;color:var(--ink);max-width:760px;line-height:1.6;margin:0;}
+  .lede strong{color:var(--warm);}
+  .greenline{margin:14px 0 0;font-size:12.5px;font-weight:700;color:var(--ok);display:flex;align-items:center;gap:8px;}
+  .card{background:var(--card);border-radius:16px;border:1px solid var(--line);padding:18px 20px;box-shadow:var(--shadow);}
+  .grid{display:grid;gap:12px;}
+  .g-auto{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));}
+  .g-3{grid-template-columns:repeat(3,1fr);}
+  .g-2{grid-template-columns:1fr 1fr;}
+  .g-21{grid-template-columns:1.4fr 1fr;}
+  @media (max-width:760px){.g-2,.g-21,.g-3{grid-template-columns:1fr;}}
+  ul{margin:0;padding-left:18px;}
+  li{line-height:1.55;margin-bottom:5px;}
+  p{line-height:1.6;}
+  .meta-lbl{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--steel);}
+  .val-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);}
+  .val-row:last-child{border-bottom:none;}
+  .devis-line{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line);}
+  .devis-line:last-child{border-bottom:none;}
+  .dep-note{font-size:12px;color:var(--grey);margin-top:8px;font-style:italic;}
+  .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:36px;font-size:12px;color:var(--grey);border-top:1px solid var(--line);padding-top:16px;}
+  h2.sec-title{font-size:clamp(19px,3vw,26px);font-weight:900;color:var(--deep);margin:0 0 4px;letter-spacing:-.01em;}
+  .sec-sub{color:var(--grey);font-size:13px;margin:0 0 16px;}
+  section{scroll-margin-top:66px;margin-top:40px;}
+  .num{font-variant-numeric:tabular-nums;}
+  .big{font-size:30px;font-weight:900;color:var(--warm);font-variant-numeric:tabular-nums;line-height:1.1;}
+  .big-ok{color:var(--ok);}
+  .rank{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--deep);color:var(--paper);font-weight:900;font-size:13px;flex:none;}
+  .head-row{display:flex;align-items:center;gap:12px;margin-bottom:8px;}
+  .head-row h3{margin:0;font-size:17px;font-weight:900;color:var(--deep);letter-spacing:-.01em;}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;}
+  th{text-align:left;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--steel);font-weight:800;padding:0 10px 8px 0;border-bottom:1px solid var(--line);}
+  td{padding:9px 10px 9px 0;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.5;}
+  tr:last-child td{border-bottom:none;}
+  .flow{display:flex;flex-direction:column;gap:0;}
+  .flow-step{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line);}
+  .flow-step:last-child{border-bottom:none;}
+  .flow-n{font-family:Georgia,serif;font-size:15px;font-weight:700;color:var(--warm);min-width:26px;padding-top:1px;}
+  .flow-t{font-weight:800;color:var(--deep);display:block;margin-bottom:2px;font-size:14.5px;}
+  .flow-d{font-size:13.5px;color:var(--ink);line-height:1.55;margin:0;}
+  .tag{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:3px 9px;margin-left:6px;vertical-align:middle;}
+  .tag-h{background:var(--zone);color:var(--warm);border:1px solid var(--warm);}
+  .tag-a{background:var(--okzone);color:var(--ok);border:1px solid var(--ok);}
+  .price-card{background:var(--card);border-radius:16px;border:1px solid var(--line);padding:20px;box-shadow:var(--shadow);display:flex;flex-direction:column;}
+  .price-card.reco{border:2px solid var(--warm);}
+  .reco-flag{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--warm);border-radius:999px;padding:3px 10px;align-self:flex-start;margin-bottom:10px;}
+  .price-name{font-size:17px;font-weight:900;color:var(--deep);margin:0 0 2px;}
+  .price-tag{font-size:26px;font-weight:900;color:var(--deep);margin:10px 0 2px;font-variant-numeric:tabular-nums;}
+  .price-dur{font-size:12px;color:var(--grey);margin:0 0 12px;}
+  .price-card ul{padding-left:16px;font-size:13px;}
+  .quote{border-left:3px solid var(--warm);padding:2px 0 2px 14px;margin:0;font-style:italic;color:var(--ink);font-size:14.5px;line-height:1.6;}
+  .zone-card{background:var(--zone);border-color:var(--warm);}
+  .ok-card{background:var(--okzone);border-color:var(--ok);}
+  .alert-card{background:var(--alertzone);border-color:var(--alert);}
+  .cta{background:var(--deep);color:var(--paper);border-radius:16px;padding:24px 26px;box-shadow:var(--shadow);}
+  @media (prefers-color-scheme: dark){.cta{background:var(--card);border:1px solid var(--steel);color:var(--ink);}}
+  :root[data-theme="dark"] .cta{background:var(--card);border:1px solid var(--steel);color:var(--ink);}
+  .cta h2{color:inherit;margin:0 0 6px;font-size:24px;font-weight:900;}
+  .cta p{margin:0;opacity:.92;}
+  .cta a{color:inherit;font-weight:800;}
+</style>
+</head>
+<body>
+
+<div class="nav">
+  <div class="nav-inner">
+    <span class="nav-lead">NUTRIDISTRIB ·</span>
+    <a href="#contexte">Contexte</a>
+    <a href="#probleme">Problème</a>
+    <a href="#diagnostic">Diagnostic</a>
+    <a href="#solution">Solution</a>
+    <a href="#outil">Make ou n8n</a>
+    <a href="#securite">Sécurité</a>
+    <a href="#preuve">Preuve</a>
+    <a href="#investissement">Investissement</a>
+    <a href="#next">Next steps</a>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div style="padding-top:22px;">
+    <span class="kicker">Proposition d'intervention · Infinissia × NutriDistrib</span>
+    <h1 id="contexte">Zéro commande perdue</h1>
+    <p class="lede">Vous avez doublé votre nombre de points de vente en deux ans sans changer votre façon de travailler. Les outils tiennent encore, les personnes non. <strong>Je vous propose de traiter d'abord un seul point, celui qui vous coûte le plus cher : la commande qui entre.</strong> Trois semaines, sur vos vraies commandes, sans changer un seul de vos outils.</p>
+    <p class="greenline">✓ &nbsp;Vous gardez Gmail, vos fichiers Excel et votre logiciel de facturation. On les fait parler entre eux.</p>
+  </div>
+
+  <section id="contexte-detail">
+    <h2 class="sec-title">Contexte</h2>
+    <p class="sec-sub">Ce que j'ai compris de votre situation avant même de vous avoir rencontré.</p>
+
+    <div class="card">
+      <p class="quote">« On tourne, mais on tourne à la sueur. Depuis deux ans qu'on a doublé le nombre de points de vente, plus rien ne tient tout seul. »</p>
+      <p style="margin:14px 0 0;">Cette phrase de votre assistante de direction résume la situation mieux qu'un audit. NutriDistrib n'a pas un problème d'outils : vos outils font ce pour quoi ils ont été choisis. Vous avez un problème de <strong>volume qui a dépassé la capacité d'un fonctionnement manuel</strong>. Ce qui marchait à 70 points de vente ne marche plus à 140.</p>
+      <p style="margin:12px 0 0;">Concrètement, votre organisation repose aujourd'hui sur trois choses fragiles : une boîte mail partagée où tout arrive en vrac, des fichiers Excel que quelqu'un doit penser à mettre à jour, et la mémoire de vos équipes pour faire le lien entre les deux. Aucune des trois ne passe à l'échelle.</p>
+    </div>
+
+    <div class="grid g-auto" style="margin-top:12px;">
+      <div class="card">
+        <span class="meta-lbl">Ce qui est acquis</span>
+        <ul style="margin-top:10px;">
+          <li>Une croissance réelle et rapide</li>
+          <li>140 points de vente actifs et récurrents</li>
+          <li>Six fournisseurs stables, livraisons fréquentes</li>
+          <li>Une équipe qui connaît son métier</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="meta-lbl">Ce qui n'a pas suivi</span>
+        <ul style="margin-top:10px;">
+          <li>Le point d'entrée des commandes, resté une boîte mail</li>
+          <li>Le stock, mis à jour une fois par jour</li>
+          <li>La circulation de l'information entre les postes</li>
+          <li>La facturation, déconnectée du reste</li>
+        </ul>
+      </div>
+      <div class="card zone-card">
+        <span class="meta-lbl" style="color:var(--warm);">Votre demande, telle que vous l'avez formulée</span>
+        <p style="margin:10px 0 0;font-size:13.5px;">Voir sur un exemple concret ce que ça change au quotidien, avant de vous engager sur quoi que ce soit de plus large. Cette proposition est construite exactement comme ça.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="probleme">
+    <h2 class="sec-title">Le problème</h2>
+    <p class="sec-sub">Il n'est pas là où on le regarde d'habitude.</p>
+
+    <div class="card">
+      <p style="margin:0;">On pourrait décrire votre situation comme cinq problèmes distincts : les commandes, le stock, le service client, la facturation, les relances fournisseurs. C'est ce que voit votre équipe, parce que chacun vit le sien.</p>
+      <p style="margin:12px 0 0;">Ce n'est pas ma lecture. <strong>Il y a un seul problème, et quatre conséquences.</strong></p>
+      <p style="margin:12px 0 0;">Le problème, c'est que la commande entre chez vous sans exister nulle part. Elle arrive dans une boîte mail, sous un format différent selon le client, parfois griffonnée sur un carnet de commercial. Tant que quelqu'un ne la recopie pas à la main, elle n'existe pas. Et tant qu'elle n'existe pas, rien en aval ne peut fonctionner : ni le stock, ni la préparation, ni la facture, ni la réponse au client qui demande où en est sa livraison.</p>
+      <p style="margin:12px 0 0;">Tout le reste découle de là. Le service client passe sa journée à chercher une information qui n'a jamais été enregistrée. La comptable découvre des commandes en retard parce que personne ne les lui a transmises. Les commerciaux promettent du stock qu'ils ne peuvent pas voir. Et une à deux fois par semaine, une commande passe simplement à travers.</p>
+    </div>
+
+    <div class="grid g-2" style="margin-top:12px;">
+      <div class="card alert-card">
+        <span class="meta-lbl" style="color:var(--alert);">Le signal le plus grave</span>
+        <p style="margin:10px 0 0;">Un client important a reçu deux fois la même livraison à une semaine d'écart. Ce n'est pas un incident logistique, c'est un incident de confiance. Un grossiste dont les livraisons ne sont pas fiables devient remplaçable, quels que soient ses prix.</p>
+      </div>
+      <div class="card">
+        <span class="meta-lbl">Ce que ça veut dire pour vous</span>
+        <p style="margin:10px 0 0;">Vous ne pouvez pas continuer à croître sur ce socle. Chaque nouveau point de vente ajoute de la charge manuelle et de la probabilité d'erreur. Le prochain palier de croissance vous coûtera soit un recrutement administratif, soit un client perdu.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="diagnostic">
+    <h2 class="sec-title">Diagnostic</h2>
+    <p class="sec-sub">Trois points de douleur, classés par ce qu'ils vous coûtent réellement.</p>
+
+    <div class="card">
+      <div class="head-row"><span class="rank">1</span><h3>La commande qui entre n'est enregistrée nulle part</h3></div>
+      <p style="margin:0 0 12px;">Chaque commande est recopiée à la main dans un fichier Excel, confrontée à un autre fichier Excel, puis transmise deux fois. Quatre gestes manuels, sur chaque commande, tous les jours. Une à deux fois par semaine, un de ces gestes saute.</p>
+      <div class="grid g-3">
+        <div><span class="meta-lbl">Fréquence</span><p style="margin:4px 0 0;font-size:13.5px;">Environ 65 commandes par semaine, soit 13 par jour ouvré</p></div>
+        <div><span class="meta-lbl">Temps consommé</span><p style="margin:4px 0 0;font-size:13.5px;">Environ 8 minutes par commande, soit près de 9 heures par semaine</p></div>
+        <div><span class="meta-lbl">Coût caché</span><p style="margin:4px 0 0;font-size:13.5px;">Une à deux commandes par semaine oubliées, doublées ou en retard</p></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:12px;">
+      <div class="head-row"><span class="rank">2</span><h3>Le stock a toujours un jour de retard sur la réalité</h3></div>
+      <p style="margin:0 0 12px;">Le fichier est mis à jour en fin de journée. Entre le matin et le soir, personne ne sait ce qui est réellement disponible. Les commerciaux et le service client engagent la maison sur des informations périmées.</p>
+      <div class="grid g-3">
+        <div><span class="meta-lbl">Conséquence directe</span><p style="margin:4px 0 0;font-size:13.5px;">Commandes confirmées sur des produits en rupture</p></div>
+        <div><span class="meta-lbl">Effet en cascade</span><p style="margin:4px 0 0;font-size:13.5px;">Appels de réclamation, livraisons partielles à recomposer, transport payé deux fois</p></div>
+        <div><span class="meta-lbl">Facteur aggravant</span><p style="margin:4px 0 0;font-size:13.5px;">Aucun seuil d'alerte fournisseur : la relance dépend de qui pense à regarder</p></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:12px;">
+      <div class="head-row"><span class="rank">3</span><h3>Deux personnes payées pour chercher, pas pour servir</h3></div>
+      <p style="margin:0 0 12px;">Vos deux personnes au service client passent une part importante de leur journée à chercher une information dans les mails, dans Excel, ou en appelant l'entrepôt. Les trois questions qui reviennent sont toujours les mêmes : où en est ma commande, avez-vous ce produit, envoyez-moi ma facture.</p>
+      <div class="grid g-3">
+        <div><span class="meta-lbl">Nature des demandes</span><p style="margin:4px 0 0;font-size:13.5px;">Majoritairement répétitives et automatisables</p></div>
+        <div><span class="meta-lbl">Ce qui est perdu</span><p style="margin:4px 0 0;font-size:13.5px;">Le temps disponible pour les demandes complexes, celles qui font la différence</p></div>
+        <div><span class="meta-lbl">Coût caché</span><p style="margin:4px 0 0;font-size:13.5px;">Deux salaires qualifiés employés à une tâche de recherche documentaire</p></div>
+      </div>
+    </div>
+
+    <h3 style="font-size:17px;font-weight:900;color:var(--deep);margin:28px 0 4px;">Ce que le fonctionnement actuel vous coûte par an</h3>
+    <p class="sec-sub">Estimation prudente, à valider ensemble avec vos chiffres réels. Vous connaissez votre maison mieux que moi.</p>
+
+    <div class="card">
+      <table>
+        <tr><th>Poste</th><th>Base de calcul</th><th style="text-align:right;">Coût annuel</th></tr>
+        <tr>
+          <td>Ressaisie et transmission des commandes</td>
+          <td>9 h par semaine sur 45 semaines, coût horaire chargé de 30 €</td>
+          <td style="text-align:right;" class="num">12 000 €</td>
+        </tr>
+        <tr>
+          <td>Recherche d'information au service client</td>
+          <td>Part récupérable estimée à 10 h par semaine sur les deux postes</td>
+          <td style="text-align:right;" class="num">12 600 €</td>
+        </tr>
+        <tr>
+          <td>Commandes oubliées, doublées ou en retard</td>
+          <td>Environ 65 incidents par an, coût moyen de retraitement de 130 €</td>
+          <td style="text-align:right;" class="num">8 500 €</td>
+        </tr>
+        <tr>
+          <td>Ruptures annoncées à tort et livraisons partielles</td>
+          <td>Environ une par semaine, transport et retraitement</td>
+          <td style="text-align:right;" class="num">3 600 €</td>
+        </tr>
+        <tr style="font-weight:900;color:var(--deep);">
+          <td>Total</td>
+          <td></td>
+          <td style="text-align:right;" class="num">36 700 €</td>
+        </tr>
+      </table>
+      <p class="dep-note">Ce total ne compte que ce qui est mesurable. Il ne compte pas le client important qui part parce qu'il a été livré deux fois, ni le recrutement administratif que vous devrez faire au prochain palier de croissance, ni la fatigue d'une équipe qui court après l'information.</p>
+    </div>
+  </section>
+
+  <section id="solution">
+    <h2 class="sec-title">La solution</h2>
+    <p class="sec-sub">Une tour de contrôle qui enregistre chaque commande dès son arrivée, et prévient les bonnes personnes.</p>
+
+    <div class="card ok-card">
+      <span class="meta-lbl" style="color:var(--ok);">Le principe, en une phrase</span>
+      <p style="margin:10px 0 0;font-size:15px;">Toute commande qui arrive chez vous, quel que soit son format et son canal, est lue, enregistrée avec un numéro unique, confrontée au stock, et transmise automatiquement à l'entrepôt et à la comptabilité. <strong>Sans qu'aucun de vos outils ne change.</strong></p>
+    </div>
+
+    <h3 style="font-size:16px;font-weight:900;color:var(--deep);margin:26px 0 4px;">Le scénario, étape par étape</h3>
+    <p class="sec-sub">C'est ce que je construis pendant les trois premières semaines.</p>
+
+    <div class="card">
+      <div class="flow">
+        <div class="flow-step">
+          <span class="flow-n">01</span>
+          <div><span class="flow-t">Détection <span class="tag tag-a">Automatique</span></span>
+          <p class="flow-d">Chaque mail arrivant dans la boîte partagée est examiné. Le système reconnaît s'il s'agit d'une commande, qu'elle soit écrite dans le corps du message, dans un tableau Excel joint ou sur un bon de commande scanné. Les commandes prises par téléphone entrent par le même canal : le commercial envoie une photo ou un message vocal depuis son mobile.</p></div>
+        </div>
+        <div class="flow-step">
+          <span class="flow-n">02</span>
+          <div><span class="flow-t">Lecture et mise en forme <span class="tag tag-a">Automatique</span></span>
+          <p class="flow-d">Le contenu est lu et traduit en données propres : nom du client, produits, quantités, date souhaitée. C'est ici que la lecture intelligente fait son travail, parce que vos 140 clients écrivent tous différemment. Un format libre entre, une commande structurée sort.</p></div>
+        </div>
+        <div class="flow-step">
+          <span class="flow-n">03</span>
+          <div><span class="flow-t">Contrôle anti-doublon <span class="tag tag-a">Automatique</span></span>
+          <p class="flow-d">Avant tout enregistrement, la commande est comparée à celles des dix derniers jours pour le même client. Si les lignes se ressemblent, rien n'est créé : une alerte part à l'assistante de direction pour vérification. C'est ce contrôle qui évite la double livraison qui vous a coûté un client mécontent.</p></div>
+        </div>
+        <div class="flow-step">
+          <span class="flow-n">04</span>
+          <div><span class="flow-t">Enregistrement et numérotation <span class="tag tag-a">Automatique</span></span>
+          <p class="flow-d">La commande prend un numéro unique et une ligne dans votre fichier de suivi, celui que vous utilisez déjà. À partir de cet instant elle existe : elle est traçable, consultable, et ne peut plus disparaître dans une boîte mail.</p></div>
+        </div>
+        <div class="flow-step">
+          <span class="flow-n">05</span>
+          <div><span class="flow-t">Confrontation au stock <span class="tag tag-a">Automatique</span></span>
+          <p class="flow-d">Chaque ligne est vérifiée contre le fichier de stock. Trois cas : tout est disponible et la commande passe en préparation, une partie manque et l'alerte part avant que le client soit engagé, ou le produit approche du seuil de réapprovisionnement et un mail au fournisseur est préparé.</p></div>
+        </div>
+        <div class="flow-step">
+          <span class="flow-n">06</span>
+          <div><span class="flow-t">Validation par l'assistante <span class="tag tag-h">Humain</span></span>
+          <p class="flow-d">Rien ne part chez vos clients ou vos fournisseurs sans un clic humain. L'assistante de direction voit arriver les commandes déjà remplies et n'a plus qu'à valider ou corriger. Elle passe de la saisie au contrôle. <strong>C'est volontaire :</strong> vous ne confiez pas votre relation client à une machine, vous lui confiez la recopie.</p></div>
+        </div>
+        <div class="flow-step">
+          <span class="flow-n">07</span>
+          <div><span class="flow-t">Diffusion <span class="tag tag-a">Automatique</span></span>
+          <p class="flow-d">Une fois validée, la commande part au même moment vers l'entrepôt sous forme de bon de préparation prêt à imprimer, vers la comptable dans un récapitulatif quotidien, et vers le client sous forme d'accusé de réception avec son numéro de commande. Personne n'a plus à transmettre quoi que ce soit à personne.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid g-2" style="margin-top:12px;">
+      <div class="card">
+        <span class="meta-lbl">Ce qui change pour votre assistante</span>
+        <p style="margin:10px 0 0;font-size:13.5px;">Elle ne recopie plus. Elle contrôle et arbitre. Son temps se déplace vers ce qui demande un jugement, et près de neuf heures par semaine se libèrent.</p>
+      </div>
+      <div class="card">
+        <span class="meta-lbl">Ce qui change pour vos clients</span>
+        <p style="margin:10px 0 0;font-size:13.5px;">Ils reçoivent un accusé de réception avec un numéro à chaque commande. Ils savent que vous l'avez. Vous savez qu'elle existe. C'est le socle de tout le reste.</p>
+      </div>
+    </div>
+
+    <h3 style="font-size:16px;font-weight:900;color:var(--deep);margin:28px 0 4px;">Ce que je ne fais pas dans un premier temps, et pourquoi</h3>
+    <p class="sec-sub">Une bonne automatisation se juge autant à ce qu'elle laisse de côté.</p>
+
+    <div class="card">
+      <table>
+        <tr><th>Chantier</th><th>Pourquoi pas maintenant</th><th>Quand</th></tr>
+        <tr>
+          <td><strong>Réponses automatiques au service client</strong> sur WhatsApp et par mail</td>
+          <td>Ça ne fonctionne que si les commandes sont déjà enregistrées proprement. Automatiser des réponses sur une base incomplète, c'est industrialiser l'erreur.</td>
+          <td>Étape 2</td>
+        </tr>
+        <tr>
+          <td><strong>Passerelle vers le logiciel de facturation</strong></td>
+          <td>Dépend de ce que votre logiciel accepte comme connexion. Je vérifie ce point pendant l'atelier de cadrage, avant de vous le vendre.</td>
+          <td>Étape 2, sous réserve</td>
+        </tr>
+        <tr>
+          <td><strong>Remplacement d'Excel par une vraie base</strong></td>
+          <td>Vous n'en avez pas envie et vous avez raison. Vos équipes savent s'en servir. On y reviendra le jour où Excel devient la limite, pas avant.</td>
+          <td>Pas au programme</td>
+        </tr>
+        <tr>
+          <td><strong>Mise en place d'un CRM</strong></td>
+          <td>Un CRM ne résout aucun des trois problèmes diagnostiqués. Ce serait un projet, un budget et une conduite du changement pour un bénéfice différé.</td>
+          <td>Pas au programme</td>
+        </tr>
+      </table>
+    </div>
+  </section>
+
+  <section id="outil">
+    <h2 class="sec-title">Make ou n8n</h2>
+    <p class="sec-sub">Deux outils qui font la même chose. Un seul convient à une maison de neuf personnes sans informaticien.</p>
+
+    <div class="card">
+      <p style="margin:0;">Ces deux outils sont des chefs d'orchestre. Ils ne stockent pas votre activité, ils déclenchent des actions entre vos outils existants : quand ceci arrive dans Gmail, écris cela dans le fichier, préviens cette personne. Techniquement, les deux savent faire ce que je décris plus haut.</p>
+      <p style="margin:12px 0 0;"><strong>Je retiens Make pour vous, et la raison n'a rien de technique.</strong></p>
+    </div>
+
+    <div class="grid g-2" style="margin-top:12px;">
+      <div class="card ok-card">
+        <span class="meta-lbl" style="color:var(--ok);">Make · retenu</span>
+        <ul style="margin-top:10px;font-size:13.5px;">
+          <li><strong>Rien à héberger, rien à maintenir.</strong> C'est un service en ligne. Personne chez vous n'a à s'occuper d'un serveur, de mises à jour ou de sauvegardes.</li>
+          <li><strong>Hébergement au choix dans l'Union européenne</strong>, avec un contrat de traitement des données conforme au RGPD que vous signez en direct.</li>
+          <li><strong>Lisible sans savoir coder.</strong> Le scénario s'affiche comme un schéma. Votre assistante peut comprendre ce qui se passe et modifier un texte de mail elle-même.</li>
+          <li><strong>Vous ne dépendez pas de moi.</strong> C'est le point décisif : n'importe quel prestataire pourra reprendre ce scénario après moi. Aucun code propriétaire, aucun serveur à moi.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="meta-lbl">n8n · écarté pour ce projet</span>
+        <ul style="margin-top:10px;font-size:13.5px;">
+          <li>Techniquement plus souple et moins cher au gros volume, avec la possibilité d'héberger sur un serveur en France.</li>
+          <li>Mais cet hébergement, il faut quelqu'un pour l'installer, le surveiller, le mettre à jour et le sauvegarder. <strong>Vous n'avez pas de service informatique.</strong></li>
+          <li>Le vrai risque de votre projet n'est pas le coût des outils : c'est que le système tombe en panne six mois après mon départ et que personne ne sache le relever.</li>
+          <li>Choisir n8n ici, ce serait vous vendre de l'élégance technique au prix d'une dépendance.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card zone-card" style="margin-top:12px;">
+      <span class="meta-lbl" style="color:var(--warm);">Le point de bascule, dit à l'avance</span>
+      <p style="margin:10px 0 0;font-size:13.5px;">Make se facture au nombre d'opérations. Tant que vous restez autour de 300 commandes par mois, vous êtes dans un abonnement à quelques dizaines d'euros. Si votre volume triple, la facture Make devient un sujet et il faudra reposer la question de n8n avec, à ce moment-là, les moyens de l'assumer. Je préfère vous le dire maintenant plutôt que vous laisser le découvrir.</p>
+    </div>
+  </section>
+
+  <section id="securite">
+    <h2 class="sec-title">Où passent vos données</h2>
+    <p class="sec-sub">Vous avez posé la question. Elle mérite une réponse précise, pas une phrase rassurante.</p>
+
+    <div class="card">
+      <table>
+        <tr><th>Donnée</th><th>Où elle vit</th><th>Ce qui change</th></tr>
+        <tr>
+          <td>Mails et pièces jointes de vos clients</td>
+          <td>Dans votre Google Workspace, comme aujourd'hui</td>
+          <td>Rien. Aucune copie ailleurs.</td>
+        </tr>
+        <tr>
+          <td>Fichiers de commandes et de stock</td>
+          <td>Dans vos fichiers, sur vos comptes</td>
+          <td>Rien. Ils restent votre propriété et votre outil de travail.</td>
+        </tr>
+        <tr>
+          <td>Contenu d'une commande, le temps de la lire</td>
+          <td>Transite par Make, en zone européenne, pendant l'exécution du scénario</td>
+          <td>Make ne conserve pas le contenu. La durée de rétention des journaux d'exécution est réglable, je la fixe au minimum.</td>
+        </tr>
+        <tr>
+          <td>Texte de la commande envoyé à la lecture intelligente</td>
+          <td>API du modèle de langage, en flux, sans stockage</td>
+          <td>Aucun entraînement du modèle sur vos données, rétention désactivée par contrat.</td>
+        </tr>
+        <tr>
+          <td>Mes accès pendant la mission</td>
+          <td>Un compte de service dédié, distinct des comptes de vos salariés</td>
+          <td>Vous le révoquez en un clic, à tout moment. Toutes les actions sont journalisées.</td>
+        </tr>
+      </table>
+      <p class="dep-note">Aucun nouvel outil de stockage n'est introduit chez vous. Aucune donnée client ne part vers un système dont vous n'êtes pas titulaire du contrat. Les abonnements Make et lecture intelligente sont souscrits à votre nom, sur votre carte, pas la mienne.</p>
+    </div>
+  </section>
+
+  <section id="preuve">
+    <h2 class="sec-title">Pourquoi me faire confiance</h2>
+    <p class="sec-sub">Trois éléments, dont deux que vous pouvez vérifier avant de payer quoi que ce soit.</p>
+
+    <div class="grid g-3">
+      <div class="card">
+        <div class="head-row"><span class="rank">1</span></div>
+        <h3 style="margin:0 0 8px;font-size:16px;font-weight:900;color:var(--deep);">J'ai été de l'autre côté du bureau</h3>
+        <p style="margin:0;font-size:13.5px;">Dix-huit ans de direction d'entreprise, dont treize à la tête d'un groupe de sept sociétés sous actionnariat exigeant. J'ai été le dirigeant qui découvre le lundi matin qu'une commande a sauté et qu'un client important est en train de se refroidir. Je ne viens pas vous vendre de la tuyauterie : je sais ce que cette situation coûte à un patron, y compris en nuits.</p>
+      </div>
+      <div class="card reco" style="border:2px solid var(--warm);border-radius:16px;">
+        <div class="head-row"><span class="rank">2</span></div>
+        <h3 style="margin:0 0 8px;font-size:16px;font-weight:900;color:var(--deep);">Vous verrez avant de signer</h3>
+        <p style="margin:0;font-size:13.5px;">Pendant l'atelier de cadrage, je monte le scénario devant vous sur cinq de vos vraies commandes des trente derniers jours. Vous voyez le mail entrer, la commande se remplir, le bon de préparation sortir. Si ça ne vous parle pas à ce moment-là, on s'arrête et vous ne devez rien.</p>
+      </div>
+      <div class="card">
+        <div class="head-row"><span class="rank">3</span></div>
+        <h3 style="margin:0 0 8px;font-size:16px;font-weight:900;color:var(--deep);">Je porte le risque du calendrier</h3>
+        <p style="margin:0;font-size:13.5px;">Le solde n'est appelé qu'après un jalon vérifiable : vingt commandes réelles traitées de bout en bout sans intervention corrective. Si ce jalon n'est pas atteint au terme des trois semaines, je continue sans facturer jusqu'à ce qu'il le soit.</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:12px;">
+      <span class="meta-lbl">Ce que je ne vous promets pas</span>
+      <p style="margin:10px 0 0;">Je ne vous promets pas un chiffre d'affaires supplémentaire, ni un client regagné. Ces choses dépendent de vous, pas de moi. Je m'engage sur la mise en service d'un dispositif qui fonctionne sur vos vraies commandes, et sur le fait que votre équipe sache s'en servir sans moi à la fin.</p>
+    </div>
+  </section>
+
+  <section id="investissement">
+    <h2 class="sec-title">L'investissement</h2>
+    <p class="sec-sub">Trois formats. Je vous recommande de commencer par le premier, et seulement par le premier.</p>
+
+    <div class="grid g-3">
+      <div class="price-card reco">
+        <span class="reco-flag">Ma recommandation</span>
+        <p class="price-name">Zéro commande perdue</p>
+        <span class="meta-lbl">Le point d'entrée sécurisé</span>
+        <p class="price-tag">2 900 € HT</p>
+        <p class="price-dur">3 semaines · 50 % à la commande, 50 % après le jalon de validation</p>
+        <ul>
+          <li>Atelier de cadrage de deux heures sur site</li>
+          <li>Le scénario complet des sept étapes décrites plus haut</li>
+          <li>Canal mobile pour les commandes prises par téléphone</li>
+          <li>Contrôle anti-doublon et alertes de rupture</li>
+          <li>Une heure de formation pour l'assistante et l'entrepôt</li>
+          <li>Documentation écrite du fonctionnement, en français</li>
+          <li>Deux semaines de corrections incluses après la mise en service</li>
+        </ul>
+      </div>
+
+      <div class="price-card">
+        <p class="price-name">Tour de contrôle</p>
+        <span class="meta-lbl">Le dispositif complet</span>
+        <p class="price-tag">6 300 € HT</p>
+        <p class="price-dur">7 semaines · engagé d'emblée, au lieu de 6 800 € en deux fois</p>
+        <ul>
+          <li>Tout le contenu du premier format</li>
+          <li>Stock décrémenté à chaque commande validée, visible en continu par les commerciaux</li>
+          <li>Seuils d'alerte par produit et mail de réapprovisionnement préparé pour le fournisseur</li>
+          <li>Réponses automatiques aux trois questions récurrentes du service client, sur mail et WhatsApp</li>
+          <li>Passerelle vers le logiciel de facturation, sous réserve de faisabilité vérifiée en cadrage</li>
+        </ul>
+      </div>
+
+      <div class="price-card">
+        <p class="price-name">Supervision</p>
+        <span class="meta-lbl">Après la mise en service</span>
+        <p class="price-tag">390 € / mois</p>
+        <p class="price-dur">Sans engagement, résiliable au mois, à partir du deuxième mois</p>
+        <ul>
+          <li>Surveillance du bon fonctionnement et correction des incidents</li>
+          <li>Une évolution du scénario par mois, à votre demande</li>
+          <li>Point mensuel d'une demi-heure avec les chiffres du mois</li>
+          <li>Ligne directe en cas de blocage</li>
+        </ul>
+        <p class="dep-note">Facultatif. Le dispositif tourne sans, et je vous le remets documenté.</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px;">
+      <span class="meta-lbl">Vos coûts d'outils, à votre nom, sans marge de ma part</span>
+      <div style="margin-top:10px;">
+        <div class="devis-line"><span>Abonnement Make, plan adapté à votre volume</span><span class="num">30 à 40 € / mois</span></div>
+        <div class="devis-line"><span>Lecture intelligente des commandes, à l'usage</span><span class="num">20 à 35 € / mois</span></div>
+        <div class="devis-line"><span>Accès WhatsApp Business API, au format complet uniquement</span><span class="num">à partir de 15 € / mois</span></div>
+        <div class="devis-line" style="font-weight:800;color:var(--deep);"><span>Total mensuel estimé</span><span class="num">50 à 90 € / mois</span></div>
+      </div>
+      <p class="dep-note">Vous souscrivez ces abonnements en direct, sur vos comptes. Je n'ai aucune commission dessus et vous pouvez les arrêter sans passer par moi.</p>
+    </div>
+
+    <div class="card ok-card" style="margin-top:14px;">
+      <span class="meta-lbl" style="color:var(--ok);">Le calcul de retour sur investissement</span>
+      <div class="grid g-3" style="margin-top:14px;">
+        <div>
+          <p class="big">36 700 €</p>
+          <p style="margin:2px 0 0;font-size:13px;">Ce que le fonctionnement actuel vous coûte chaque année</p>
+        </div>
+        <div>
+          <p class="big">2 900 €</p>
+          <p style="margin:2px 0 0;font-size:13px;">Le premier format, soit 8 % de cette perte annuelle</p>
+        </div>
+        <div>
+          <p class="big big-ok">Moins de 2 mois</p>
+          <p style="margin:2px 0 0;font-size:13px;">Le délai au bout duquel l'investissement est remboursé</p>
+        </div>
+      </div>
+      <p style="margin:16px 0 0;font-size:13.5px;">Une autre façon de le lire : la seule alternative à ce dispositif, si votre volume continue de croître, est de recruter une personne à mi-temps sur l'administration des ventes. Cela représente entre 18 000 et 22 000 euros par an, chaque année, et ne supprime aucune des causes d'erreur.</p>
+    </div>
+  </section>
+
+  <section id="next">
+    <h2 class="sec-title">Les prochaines étapes</h2>
+    <p class="sec-sub">Le calendrier complet, du premier rendez-vous à la mise en service.</p>
+
+    <div class="card">
+      <div class="flow">
+        <div class="flow-step">
+          <span class="flow-n">J0</span>
+          <div><span class="flow-t">Atelier de cadrage, deux heures sur site</span>
+          <p class="flow-d">Je regarde avec vous la boîte mail, les deux fichiers Excel et le logiciel de facturation. Je vérifie ce que ce dernier accepte comme connexion. Je monte le scénario devant vous sur cinq de vos vraies commandes. À la fin de ces deux heures, vous savez précisément ce que vous achetez. Cet atelier est inclus dans le forfait et n'est facturé que si vous donnez suite.</p></div>
+        </div>
+        <div class="flow-step">
+          <span class="flow-n">S1</span>
+          <div><span class="flow-t">Construction</span>
+          <p class="flow-d">Je monte le scénario complet et je le teste sur l'historique de vos trente derniers jours de commandes. Aucune action réelle n'est déclenchée pendant cette phase : rien ne part chez vos clients ni chez vos fournisseurs.</p></div>
+        </div>
+        <div class="flow-step">
+          <span class="flow-n">S2</span>
+          <div><span class="flow-t">Rodage en double</span>
+          <p class="flow-d">Le dispositif tourne en parallèle de votre fonctionnement actuel, sans le remplacer. Votre assistante continue comme avant et compare. C'est la semaine où elle vérifie que la machine ne se trompe pas, et où j'ajuste ce qui doit l'être.</p></div>
+        </div>
+        <div class="flow-step">
+          <span class="flow-n">S3</span>
+          <div><span class="flow-t">Bascule, formation et jalon de validation</span>
+          <p class="flow-d">Une heure de formation pour l'assistante et l'entrepôt, remise de la documentation écrite, puis passage en fonctionnement réel. Le jalon est atteint quand vingt commandes ont été traitées de bout en bout sans intervention corrective. Le solde est appelé à ce moment-là, pas avant.</p></div>
+        </div>
+        <div class="flow-step">
+          <span class="flow-n">S5</span>
+          <div><span class="flow-t">Point de bilan, et décision libre</span>
+          <p class="flow-d">Deux semaines après la bascule, on regarde ensemble les chiffres réels : nombre de commandes traitées, temps effectivement libéré, incidents évités. Vous décidez alors, avec des faits et pas des promesses, si vous voulez aller plus loin. <strong>Rien n'est automatique et rien n'est engagé d'avance.</strong></p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta" style="margin-top:20px;">
+      <h2>Une seule décision à prendre aujourd'hui</h2>
+      <p style="margin-top:8px;">Bloquer deux heures dans votre agenda pour l'atelier de cadrage. Pas de bon de commande à signer, pas d'engagement. À la fin de ces deux heures, vous aurez vu le dispositif tourner sur vos propres commandes et vous saurez si ça vaut le coup.</p>
+      <p style="margin-top:14px;font-size:15px;"><strong>Robin Dualé · Infinissia</strong> &nbsp;·&nbsp; <a href="mailto:robin@duale.fr">robin@duale.fr</a></p>
+    </div>
+  </section>
+
+  <div class="foot">
+    <span>Proposition d'intervention · Zéro commande perdue · NutriDistrib</span>
+    <span>Infinissia · Robin Dualé · Juillet 2026 · Prix hors taxes, valables 30 jours</span>
+  </div>
+
+</div>
+
+</body>
+</html>
