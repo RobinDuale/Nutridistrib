@@ -116,6 +116,7 @@
     <a href="#probleme">Problème</a>
     <a href="#diagnostic">Diagnostic</a>
     <a href="#solution">Solution</a>
+    <a href="#livrables">Livrables</a>
     <a href="#outil">Make ou n8n</a>
     <a href="#securite">Sécurité</a>
     <a href="#preuve">Preuve</a>
@@ -355,6 +356,58 @@
     </div>
   </section>
 
+  <section id="livrables">
+    <h2 class="sec-title">Ce que vous avez entre les mains à la fin</h2>
+    <p class="sec-sub">Six livrables nommés, remis à la bascule. Vous pouvez les vérifier un par un.</p>
+
+    <div class="card">
+      <table>
+        <tr><th style="width:26%;">Livrable</th><th>Ce que c'est concrètement</th><th style="width:18%;">Format</th></tr>
+        <tr>
+          <td><strong>Le scénario de traitement des commandes</strong></td>
+          <td>Le dispositif complet des sept étapes, en fonctionnement sur votre boîte mail réelle. Construit sur un compte Make souscrit à votre nom, dont vous détenez les identifiants.</td>
+          <td>Scénario actif sur votre compte</td>
+        </tr>
+        <tr>
+          <td><strong>Le canal de saisie mobile</strong></td>
+          <td>Le formulaire par lequel vos deux commerciaux font entrer les commandes prises par téléphone, depuis leur portable, en moins d'une minute.</td>
+          <td>Lien à mettre en favori</td>
+        </tr>
+        <tr>
+          <td><strong>Vos deux fichiers réorganisés</strong></td>
+          <td>Le fichier de suivi des commandes et le fichier de stock, structurés pour recevoir l'automatisation : colonnes normalisées, numérotation unique, référentiel produits nettoyé. Ils restent vos fichiers, lisibles et modifiables à la main.</td>
+          <td>Vos fichiers existants</td>
+        </tr>
+        <tr>
+          <td><strong>Le mode d'emploi</strong></td>
+          <td>Une quinzaine de pages en français, sans jargon : ce qui se passe à chaque étape, comment valider une commande, comment corriger une erreur de lecture, comment modifier un texte de mail vous-même, qui appeler si ça bloque.</td>
+          <td>Document PDF et version en ligne</td>
+        </tr>
+        <tr>
+          <td><strong>La procédure de secours</strong></td>
+          <td>Une page A4 affichable près du poste de l'assistante : quoi faire si le dispositif s'arrête, comment reprendre la main en manuel, comment le relancer. Testée avec elle pendant la formation.</td>
+          <td>Fiche A4</td>
+        </tr>
+        <tr>
+          <td><strong>Le registre des accès</strong></td>
+          <td>La liste écrite de tous les comptes, connexions et abonnements créés pendant la mission, avec le nom du titulaire et la marche à suivre pour révoquer chacun. C'est le document qui vous garantit de ne dépendre de personne.</td>
+          <td>Document PDF</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="grid g-2" style="margin-top:12px;">
+      <div class="card ok-card">
+        <span class="meta-lbl" style="color:var(--ok);">Ce que vous possédez</span>
+        <p style="margin:10px 0 0;font-size:13.5px;">Tout. Les comptes sont à votre nom, les fichiers sont les vôtres, le scénario est visible et modifiable dans une interface graphique. Il n'y a aucun code source, aucune licence, aucun serveur qui m'appartienne. <strong>Rien de ce que je livre ne cesse de fonctionner si nos routes se séparent.</strong></p>
+      </div>
+      <div class="card">
+        <span class="meta-lbl">Comment vous vérifiez que c'est livré</span>
+        <p style="margin:10px 0 0;font-size:13.5px;">Le jalon de validation est écrit et vérifiable : vingt commandes réelles traitées de bout en bout sans intervention corrective de ma part, et les six livrables ci-dessus remis. Tant que les deux conditions ne sont pas réunies, le solde n'est pas appelé.</p>
+      </div>
+    </div>
+  </section>
+
   <section id="outil">
     <h2 class="sec-title">Make ou n8n</h2>
     <p class="sec-sub">Deux outils qui font la même chose. Un seul convient à une maison de neuf personnes sans informaticien.</p>
@@ -392,8 +445,10 @@
   </section>
 
   <section id="securite">
-    <h2 class="sec-title">Où passent vos données</h2>
-    <p class="sec-sub">Vous avez posé la question. Elle mérite une réponse précise, pas une phrase rassurante.</p>
+    <h2 class="sec-title">Sécurité des données et continuité</h2>
+    <p class="sec-sub">Vous avez posé la question. Elle mérite une réponse précise, pas une phrase rassurante. Elle en comporte deux : où passent vos données, et que se passe-t-il si quelque chose casse.</p>
+
+    <h3 style="font-size:16px;font-weight:900;color:var(--deep);margin:22px 0 10px;">1 · Où passent vos données</h3>
 
     <div class="card">
       <table>
@@ -425,6 +480,50 @@
         </tr>
       </table>
       <p class="dep-note">Aucun nouvel outil de stockage n'est introduit chez vous. Aucune donnée client ne part vers un système dont vous n'êtes pas titulaire du contrat. Les abonnements Make et lecture intelligente sont souscrits à votre nom, sur votre carte, pas la mienne.</p>
+    </div>
+
+    <h3 style="font-size:16px;font-weight:900;color:var(--deep);margin:30px 0 4px;">2 · Ce qui protège votre activité si quelque chose casse</h3>
+    <p class="sec-sub">Une automatisation qui traite vos commandes devient un point critique. Voici comment je le traite comme tel.</p>
+
+    <div class="card">
+      <table>
+        <tr><th style="width:30%;">Risque</th><th>Ce qui est prévu</th></tr>
+        <tr>
+          <td><strong>Le dispositif s'arrête sans prévenir</strong></td>
+          <td>Une surveillance envoie une alerte à l'assistante et à moi dès qu'un scénario échoue. Aucune commande ne peut être perdue silencieusement : un mail non traité reste dans la boîte, non lu, exactement comme aujourd'hui. Le pire scénario de la panne, c'est votre fonctionnement actuel.</td>
+        </tr>
+        <tr>
+          <td><strong>Le système écrit une erreur dans vos fichiers</strong></td>
+          <td>Rien n'est jamais écrasé. Chaque commande crée une ligne, jamais une modification de l'existant. L'historique de versions de vos fichiers reste actif et permet de revenir en arrière sur trente jours. Une sauvegarde quotidienne automatique des deux fichiers est mise en place, sur votre propre espace.</td>
+        </tr>
+        <tr>
+          <td><strong>La lecture se trompe sur une commande</strong></td>
+          <td>C'est la raison pour laquelle la validation humaine est maintenue à l'étape six. Aucune commande mal lue ne peut partir en préparation ou en facturation sans qu'un humain l'ait vue. Quand la lecture n'est pas sûre d'elle, elle le signale au lieu de deviner.</td>
+        </tr>
+        <tr>
+          <td><strong>L'assistante est absente</strong></td>
+          <td>La validation n'est pas attachée à une personne mais à une boîte partagée. Vous désignez un second valideur pendant le cadrage. Le point de fragilité actuel, qui est la dépendance à une seule personne qui sait comment tout circule, disparaît avec la documentation écrite.</td>
+        </tr>
+        <tr>
+          <td><strong>Vous voulez tout arrêter</strong></td>
+          <td>Vous coupez l'abonnement Make. Vos fichiers, vos mails et votre logiciel de facturation continuent de fonctionner exactement comme avant, avec les données accumulées entre-temps. <strong>Il n'y a pas de porte de sortie à négocier :</strong> l'automatisation se retire sans rien emporter.</td>
+        </tr>
+        <tr>
+          <td><strong>Je ne suis plus disponible</strong></td>
+          <td>Le registre des accès, le mode d'emploi et le fait que le scénario soit lisible dans une interface graphique permettent à n'importe quel prestataire de reprendre. C'est aussi la raison du choix de Make plutôt que d'une solution à héberger.</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="grid g-2" style="margin-top:12px;">
+      <div class="card">
+        <span class="meta-lbl">Sur le plan réglementaire</span>
+        <p style="margin:10px 0 0;font-size:13.5px;">Les données de vos clients professionnels traitées ici sont des données de contact et de commande. Vous restez le responsable de traitement, comme aujourd'hui. Make devient un sous-traitant au sens du RGPD : le contrat de sous-traitance est fourni par l'éditeur et signé par vous. Je vous remets la liste des traitements ajoutés, à verser à votre registre. Aucune donnée de santé n'entre dans le dispositif, ce qui compte dans votre secteur.</p>
+      </div>
+      <div class="card">
+        <span class="meta-lbl">Mon propre engagement</span>
+        <p style="margin:10px 0 0;font-size:13.5px;">Accord de confidentialité signé avant le premier accès à vos données. Compte de service dédié et révocable, jamais d'accès par les comptes de vos salariés. Aucune extraction de vos données hors de vos outils, aucune conservation de votre côté chez moi à la fin de la mission. Ces engagements figurent au contrat, pas seulement dans cette page.</p>
+      </div>
     </div>
   </section>
 
