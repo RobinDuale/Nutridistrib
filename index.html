@@ -62,8 +62,10 @@
   .meta-lbl{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--steel);}
   .val-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);}
   .val-row:last-child{border-bottom:none;}
-  .devis-line{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line);}
+  .devis-line{display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding:8px 0;border-bottom:1px dashed var(--line);}
   .devis-line:last-child{border-bottom:none;}
+  .devis-line > span:first-child{flex:1 1 auto;min-width:0;}
+  .devis-line > span:last-child{flex:0 0 auto;white-space:nowrap;text-align:right;}
   .dep-note{font-size:12px;color:var(--grey);margin-top:8px;font-style:italic;}
   .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:36px;font-size:12px;color:var(--grey);border-top:1px solid var(--line);padding-top:16px;}
   h2.sec-title{font-size:clamp(19px,3vw,26px);font-weight:900;color:var(--deep);margin:0 0 4px;letter-spacing:-.01em;}
@@ -121,6 +123,7 @@
     <a href="#securite">Sécurité</a>
     <a href="#preuve">Preuve</a>
     <a href="#investissement">Investissement</a>
+    <a href="#questions">Vos questions</a>
     <a href="#next">Next steps</a>
   </div>
 </div>
@@ -128,10 +131,15 @@
 <div class="wrap">
 
   <div style="padding-top:22px;">
-    <span class="kicker">Proposition d'intervention · Infinissia × NutriDistrib</span>
+    <span class="kicker">Proposition d'intervention · RD Consulting × NutriDistrib</span>
     <h1 id="contexte">Zéro commande perdue</h1>
     <p class="lede">Vous avez doublé votre nombre de points de vente en deux ans sans changer votre façon de travailler. Les outils tiennent encore, les personnes non. <strong>Je vous propose de traiter d'abord un seul point, celui qui vous coûte le plus cher : la commande qui entre.</strong> Trois semaines, sur vos vraies commandes, sans changer un seul de vos outils.</p>
     <p class="greenline">✓ &nbsp;Vous gardez Gmail, vos fichiers Excel et votre logiciel de facturation. On les fait parler entre eux.</p>
+
+    <div class="card" style="margin-top:22px;border-left:4px solid var(--warm);">
+      <span class="meta-lbl" style="color:var(--warm);">La promesse, en une phrase</span>
+      <p style="margin:10px 0 0;font-size:17px;line-height:1.55;color:var(--deep);font-weight:700;">Vous ne perdez plus une seule commande et vous libérez une journée de travail par semaine, en trois semaines, en connectant votre boîte mail et vos fichiers Excel actuels, sans changer un seul de vos outils ni écrire une ligne de code.</p>
+    </div>
   </div>
 
   <section id="contexte-detail">
@@ -190,6 +198,12 @@
         <span class="meta-lbl">Ce que ça veut dire pour vous</span>
         <p style="margin:10px 0 0;">Vous ne pouvez pas continuer à croître sur ce socle. Chaque nouveau point de vente ajoute de la charge manuelle et de la probabilité d'erreur. Le prochain palier de croissance vous coûtera soit un recrutement administratif, soit un client perdu.</p>
       </div>
+    </div>
+
+    <div class="card" style="margin-top:12px;">
+      <span class="meta-lbl">Pourquoi ça n'a pas été réglé jusqu'ici</span>
+      <p style="margin:10px 0 0;">Parce que le problème n'est jamais assez grave un jour donné pour justifier qu'on s'arrête. Une commande oubliée se rattrape en une heure. Le fichier de stock finit toujours par être mis à jour. Chaque incident pris isolément reste absorbable, et c'est exactement ce qui rend l'ensemble coûteux : personne ne voit jamais la facture complète. C'est la raison pour laquelle j'ai commencé par la chiffrer.</p>
+      <p style="margin:12px 0 0;">Deux questions que je vous poserai lors de notre rendez-vous, parce que leurs réponses changent la façon de construire la solution : <strong>qu'avez-vous déjà tenté pour régler ça</strong>, et pourquoi cela n'a pas tenu. Beaucoup d'entreprises de votre taille sont passées par un tableau partagé plus discipliné, une réunion quotidienne, ou un début de logiciel abandonné en cours de route. Savoir ce qui a échoué chez vous m'évite de vous le représenter sous un autre nom.</p>
     </div>
   </section>
 
@@ -539,8 +553,8 @@
       </div>
       <div class="card reco" style="border:2px solid var(--warm);border-radius:16px;">
         <div class="head-row"><span class="rank">2</span></div>
-        <h3 style="margin:0 0 8px;font-size:16px;font-weight:900;color:var(--deep);">Vous verrez avant de signer</h3>
-        <p style="margin:0;font-size:13.5px;">Pendant l'atelier de cadrage, je monte le scénario devant vous sur cinq de vos vraies commandes des trente derniers jours. Vous voyez le mail entrer, la commande se remplir, le bon de préparation sortir. Si ça ne vous parle pas à ce moment-là, on s'arrête et vous ne devez rien.</p>
+        <h3 style="margin:0 0 8px;font-size:16px;font-weight:900;color:var(--deep);">Vous verrez avant de vous engager</h3>
+        <p style="margin:0;font-size:13.5px;">Pendant l'atelier de cadrage à 490 €, je monte le scénario devant vous sur cinq de vos vraies commandes des trente derniers jours. Vous voyez le mail entrer, la commande se remplir, le bon de préparation sortir. Si vous donnez suite, ces 490 € sont déduits du forfait. Si vous vous arrêtez là, vous gardez le compte rendu de ce que j'ai constaté chez vous et vous ne devez rien de plus.</p>
       </div>
       <div class="card">
         <div class="head-row"><span class="rank">3</span></div>
@@ -557,53 +571,64 @@
 
   <section id="investissement">
     <h2 class="sec-title">L'investissement</h2>
-    <p class="sec-sub">Trois formats. Je vous recommande de commencer par le premier, et seulement par le premier.</p>
+    <p class="sec-sub">Trois formats, du plus prudent au plus complet. Tous incluent l'atelier de cadrage, la formation, la documentation et le jalon de validation.</p>
 
     <div class="grid g-3">
-      <div class="price-card reco">
-        <span class="reco-flag">Ma recommandation</span>
-        <p class="price-name">Zéro commande perdue</p>
-        <span class="meta-lbl">Le point d'entrée sécurisé</span>
+      <div class="price-card">
+        <p class="price-name">Démarrage</p>
+        <span class="meta-lbl">Le test à risque minimal</span>
         <p class="price-tag">2 900 € HT</p>
-        <p class="price-dur">3 semaines · 50 % à la commande, 50 % après le jalon de validation</p>
+        <p class="price-dur">3 semaines · 50 % à la commande, 50 % au jalon</p>
         <ul>
-          <li>Atelier de cadrage de deux heures sur site</li>
-          <li>Le scénario complet des sept étapes décrites plus haut</li>
-          <li>Canal mobile pour les commandes prises par téléphone</li>
-          <li>Contrôle anti-doublon et alertes de rupture</li>
-          <li>Une heure de formation pour l'assistante et l'entrepôt</li>
-          <li>Documentation écrite du fonctionnement, en français</li>
-          <li>Deux semaines de corrections incluses après la mise en service</li>
+          <li>Le scénario complet des sept étapes, sur les commandes qui arrivent par mail</li>
+          <li>Contrôle anti-doublon et accusé de réception client</li>
+          <li>Transmission automatique à l'entrepôt et à la comptable</li>
+          <li>Formation d'une heure, documentation et procédure de secours</li>
+          <li>Deux semaines de corrections après la mise en service</li>
         </ul>
+        <p class="dep-note">Le stock, les commandes téléphoniques et le service client restent manuels.</p>
       </div>
 
-      <div class="price-card">
+      <div class="price-card reco">
+        <span class="reco-flag">Ma recommandation</span>
         <p class="price-name">Tour de contrôle</p>
-        <span class="meta-lbl">Le dispositif complet</span>
+        <span class="meta-lbl">Le dispositif qui traite les trois douleurs</span>
         <p class="price-tag">6 300 € HT</p>
-        <p class="price-dur">7 semaines · engagé d'emblée, au lieu de 6 800 € en deux fois</p>
+        <p class="price-dur">7 semaines · 50 % à la commande, 50 % au jalon</p>
         <ul>
-          <li>Tout le contenu du premier format</li>
-          <li>Stock décrémenté à chaque commande validée, visible en continu par les commerciaux</li>
+          <li><strong>Tout le format Démarrage</strong></li>
+          <li>Canal mobile pour les commandes prises par téléphone par vos commerciaux</li>
+          <li>Stock décrémenté à chaque commande validée, visible en continu par toute l'équipe</li>
           <li>Seuils d'alerte par produit et mail de réapprovisionnement préparé pour le fournisseur</li>
           <li>Réponses automatiques aux trois questions récurrentes du service client, sur mail et WhatsApp</li>
           <li>Passerelle vers le logiciel de facturation, sous réserve de faisabilité vérifiée en cadrage</li>
         </ul>
+        <p class="dep-note" style="color:var(--warm);font-style:normal;font-weight:700;">C'est le seul format qui traite les trois points du diagnostic.</p>
       </div>
 
       <div class="price-card">
-        <p class="price-name">Supervision</p>
-        <span class="meta-lbl">Après la mise en service</span>
-        <p class="price-tag">390 € / mois</p>
-        <p class="price-dur">Sans engagement, résiliable au mois, à partir du deuxième mois</p>
+        <p class="price-name">Sérénité</p>
+        <span class="meta-lbl">Le dispositif et son pilotage</span>
+        <p class="price-tag">11 500 € HT</p>
+        <p class="price-dur">7 semaines puis 6 mois d'accompagnement</p>
         <ul>
-          <li>Surveillance du bon fonctionnement et correction des incidents</li>
-          <li>Une évolution du scénario par mois, à votre demande</li>
-          <li>Point mensuel d'une demi-heure avec les chiffres du mois</li>
-          <li>Ligne directe en cas de blocage</li>
+          <li><strong>Tout le format Tour de contrôle</strong></li>
+          <li>Six mois de supervision inclus, incidents corrigés sous 24 heures ouvrées</li>
+          <li>Deux automatisations supplémentaires de votre choix, décidées en cours de route</li>
+          <li>Tableau de bord mensuel : commandes traitées, incidents évités, temps libéré</li>
+          <li>Formation étendue à l'ensemble des neuf collaborateurs</li>
+          <li>Point mensuel d'une heure avec vous sur les chiffres</li>
         </ul>
-        <p class="dep-note">Facultatif. Le dispositif tourne sans, et je vous le remets documenté.</p>
       </div>
+    </div>
+
+    <div class="card" style="margin-top:14px;">
+      <span class="meta-lbl">En option, quel que soit le format retenu</span>
+      <div style="margin-top:10px;">
+        <div class="devis-line"><span><strong>Supervision mensuelle</strong> · surveillance, correction des incidents, une évolution par mois, point de trente minutes</span><span class="num">390 € / mois</span></div>
+        <div class="devis-line"><span><strong>Atelier de cadrage</strong> · deux heures sur site, préalable à toute mission, intégralement déduit du forfait si vous donnez suite</span><span class="num">490 € HT</span></div>
+      </div>
+      <p class="dep-note">La supervision est incluse pendant six mois dans le format Sérénité. Elle est facultative dans les deux autres : le dispositif tourne sans, et vous est remis documenté.</p>
     </div>
 
     <div class="card" style="margin-top:14px;">
@@ -625,15 +650,55 @@
           <p style="margin:2px 0 0;font-size:13px;">Ce que le fonctionnement actuel vous coûte chaque année</p>
         </div>
         <div>
-          <p class="big">2 900 €</p>
-          <p style="margin:2px 0 0;font-size:13px;">Le premier format, soit 8 % de cette perte annuelle</p>
+          <p class="big">6 300 €</p>
+          <p style="margin:2px 0 0;font-size:13px;">Le format recommandé, soit 17 % de cette perte annuelle</p>
         </div>
         <div>
-          <p class="big big-ok">Moins de 2 mois</p>
+          <p class="big big-ok">Moins de 3 mois</p>
           <p style="margin:2px 0 0;font-size:13px;">Le délai au bout duquel l'investissement est remboursé</p>
         </div>
       </div>
-      <p style="margin:16px 0 0;font-size:13.5px;">Une autre façon de le lire : la seule alternative à ce dispositif, si votre volume continue de croître, est de recruter une personne à mi-temps sur l'administration des ventes. Cela représente entre 18 000 et 22 000 euros par an, chaque année, et ne supprime aucune des causes d'erreur.</p>
+      <p style="margin:16px 0 0;font-size:13.5px;">Une autre façon de le lire : la seule alternative à ce dispositif, si votre volume continue de croître, est de recruter une personne à mi-temps sur l'administration des ventes. Cela représente entre 18 000 et 22 000 euros par an, <strong>chaque année</strong>, et ne supprime aucune des causes d'erreur. Le format recommandé coûte moins cher qu'une seule année de ce recrutement, et il ne se represente pas l'année suivante.</p>
+      <p style="margin:12px 0 0;font-size:13.5px;">Le format Démarrage à 2 900 € rembourse plus vite, en moins de deux mois, mais il ne traite qu'une des trois douleurs identifiées : le stock reste en décalage et le service client continue de chercher. C'est un test, pas une solution.</p>
+    </div>
+  </section>
+
+  <section id="questions">
+    <h2 class="sec-title">Les questions que vous allez me poser</h2>
+    <p class="sec-sub">Autant y répondre tout de suite, avant que vous ayez à les formuler.</p>
+
+    <div class="card">
+      <table>
+        <tr><th style="width:34%;">La question</th><th>Ma réponse</th></tr>
+        <tr>
+          <td><strong>« Combien ça coûte vraiment, tout compris, la première année ? »</strong></td>
+          <td>Format recommandé à 6 300 € une fois, plus 50 à 90 € par mois d'abonnements souscrits à votre nom, soit environ 900 € sur douze mois. Total de la première année autour de 7 200 €. Les années suivantes, il ne reste que les abonnements. Rien d'autre, aucune licence, aucune maintenance obligatoire.</td>
+        </tr>
+        <tr>
+          <td><strong>« Et si ça ne marche pas ? »</strong></td>
+          <td>Le solde n'est appelé qu'après vingt commandes réelles traitées sans intervention corrective. Si ce jalon n'est pas atteint au terme des trois semaines, je continue sans facturer. Et pendant toute la deuxième semaine, le dispositif tourne en parallèle de votre fonctionnement actuel sans le remplacer : vous comparez avant de basculer.</td>
+        </tr>
+        <tr>
+          <td><strong>« On ne peut pas faire ça en interne ? »</strong></td>
+          <td>Si, techniquement. La question est plutôt : qui, et pendant qu'il fait quoi. Votre assistante est déjà le goulot d'étranglement, vos commerciaux sont sur la route. Et ce n'est pas le montage qui est difficile, c'est le maintien : quand le premier cas particulier arrive, il faut savoir quoi modifier. Ce que je vends, c'est de ne pas passer par les trois mois d'essais et d'erreurs.</td>
+        </tr>
+        <tr>
+          <td><strong>« Est-ce qu'on va devoir changer notre façon de travailler ? »</strong></td>
+          <td>Une seule chose change, et c'est celle de votre assistante : elle valide au lieu de recopier. L'entrepôt reçoit le même bon de préparation, la comptable reçoit les mêmes informations, vos clients écrivent leurs commandes comme ils l'ont toujours fait. Vous ne leur demandez rien.</td>
+        </tr>
+        <tr>
+          <td><strong>« Combien de temps ça mobilise mon équipe ? »</strong></td>
+          <td>Deux heures pour l'atelier de cadrage, environ deux heures réparties sur la semaine de rodage pour que votre assistante compare et signale, une heure de formation. Moins d'une journée cumulée sur trois semaines, et aucune interruption de votre activité.</td>
+        </tr>
+        <tr>
+          <td><strong>« Et si vous n'êtes plus là dans un an ? »</strong></td>
+          <td>Tous les comptes sont à votre nom, le scénario est lisible dans une interface graphique sans savoir coder, et je vous remets un registre des accès et un mode d'emploi. N'importe quel prestataire reprend en quelques heures. C'est précisément la raison pour laquelle j'ai écarté la solution technique qui aurait demandé un serveur.</td>
+        </tr>
+        <tr>
+          <td><strong>« Ne vaudrait-il pas mieux attendre et prendre un vrai logiciel de gestion ? »</strong></td>
+          <td>C'est un projet de six à douze mois, de 30 000 € et plus, qui vous demandera de changer tous vos outils et de reformer tout le monde. Il viendra peut-être un jour. En attendant, vous perdez une à deux commandes par semaine. Ce que je propose ne vous ferme aucune porte : le jour où vous prendrez ce logiciel, vous arrêterez l'automatisation, et vos données seront propres et structurées pour la reprise.</td>
+        </tr>
+      </table>
     </div>
   </section>
 
@@ -645,8 +710,8 @@
       <div class="flow">
         <div class="flow-step">
           <span class="flow-n">J0</span>
-          <div><span class="flow-t">Atelier de cadrage, deux heures sur site</span>
-          <p class="flow-d">Je regarde avec vous la boîte mail, les deux fichiers Excel et le logiciel de facturation. Je vérifie ce que ce dernier accepte comme connexion. Je monte le scénario devant vous sur cinq de vos vraies commandes. À la fin de ces deux heures, vous savez précisément ce que vous achetez. Cet atelier est inclus dans le forfait et n'est facturé que si vous donnez suite.</p></div>
+          <div><span class="flow-t">Atelier de cadrage, deux heures sur site · 490 € HT</span>
+          <p class="flow-d">Je regarde avec vous la boîte mail, les deux fichiers Excel et le logiciel de facturation. Je vérifie ce que ce dernier accepte comme connexion. Je monte le scénario devant vous sur cinq de vos vraies commandes. À la fin de ces deux heures, vous savez précisément ce que vous achetez, et vous repartez avec le compte rendu de ce que j'ai constaté chez vous, y compris si vous vous arrêtez là. <strong>Cet atelier est déduit intégralement du forfait si vous donnez suite.</strong> Il est payant parce qu'il produit un travail réel, et parce qu'un travail réel offert n'a de valeur pour personne.</p></div>
         </div>
         <div class="flow-step">
           <span class="flow-n">S1</span>
@@ -673,14 +738,14 @@
 
     <div class="cta" style="margin-top:20px;">
       <h2>Une seule décision à prendre aujourd'hui</h2>
-      <p style="margin-top:8px;">Bloquer deux heures dans votre agenda pour l'atelier de cadrage. Pas de bon de commande à signer, pas d'engagement. À la fin de ces deux heures, vous aurez vu le dispositif tourner sur vos propres commandes et vous saurez si ça vaut le coup.</p>
-      <p style="margin-top:14px;font-size:15px;"><strong>Robin Dualé · Infinissia</strong> &nbsp;·&nbsp; <a href="mailto:robin@duale.fr">robin@duale.fr</a></p>
+      <p style="margin-top:8px;">Bloquer deux heures dans votre agenda pour l'atelier de cadrage, à 490 € déduits du forfait si vous donnez suite. Vous ne choisissez pas encore de format, vous n'engagez pas les 6 300 €. À la fin de ces deux heures, vous aurez vu le dispositif tourner sur vos propres commandes, vous saurez ce que votre logiciel de facturation accepte, et vous déciderez avec des faits.</p>
+      <p style="margin-top:14px;font-size:15px;"><strong>Robin Dualé · RD Consulting</strong> &nbsp;·&nbsp; <a href="mailto:robin@duale.fr">robin@duale.fr</a></p>
     </div>
   </section>
 
   <div class="foot">
     <span>Proposition d'intervention · Zéro commande perdue · NutriDistrib</span>
-    <span>Infinissia · Robin Dualé · Juillet 2026 · Prix hors taxes, valables 30 jours</span>
+    <span>RD Consulting · Robin Dualé · Juillet 2026 · Prix hors taxes, valables 30 jours</span>
   </div>
 
 </div>
